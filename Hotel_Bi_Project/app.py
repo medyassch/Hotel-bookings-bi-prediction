@@ -10,7 +10,7 @@ st.set_page_config(page_title="Risque d'annulation", page_icon="🏨", layout="w
 
 @st.cache_resource
 def load():
-    return joblib.load(Path(__file__).resolve().parent / "models" / "model.pkl")
+    return joblib.load(Path(__file__).resolve().parent / "Models" / "model.pkl")
 
 
 bundle = load()
