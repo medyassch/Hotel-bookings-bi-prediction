@@ -11,9 +11,9 @@ from sklearn.metrics import classification_report, roc_auc_score
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parent / "Hotel_Bi_Project"
 
-with sqlite3.connect(ROOT / "data" / "hotel.db") as con:
+with sqlite3.connect(ROOT / "Data" / "hotel.db") as con:
     df = pd.read_sql("SELECT * FROM v_ml_bookings ORDER BY arrival_date", con)
 
 X = df.drop(columns=["is_canceled", "arrival_date"])
@@ -58,6 +58,6 @@ print("Taux d'annulation du test :", round(y[b:].mean(), 3))
 joblib.dump(
     {"pipeline": pipe, "defaults": X.mode().iloc[0].to_dict(),
      "choices": {c: sorted(X[c].unique()) for c in cat}, "columns": list(X.columns)},
-    ROOT / "models" / "model.pkl",
+    ROOT / "Models" / "model.pkl",
     compress=3,
 )
