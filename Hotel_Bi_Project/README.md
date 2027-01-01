@@ -18,12 +18,20 @@ flowchart LR
 ## Structure
 
 ```
-data/        hotel_bookings.csv (hotel.db est généré)
-sql/         01_schema.sql, 02_analysis.sql
-dashboard/   Hotel_Dashboard.pbix
-src/         build_database.py, train.py
-models/      model.pkl
+Hotel_Bi_Project/
+    Data/        hotel_bookings.csv (hotel.db est généré)
+    SQL/         01_schema.sql, 02_analysis.sql
+    Dashboard/   Hotel_Dashboard.pbix
+    src/         build_database.py, train.py
+    Models/      model.pkl
+    app.py
+    requirements.txt
+    README.md
+    .gitignore
+README.md
 app.py
+build_database.py
+train.py
 ```
 
 ## Installation et utilisation
@@ -31,6 +39,7 @@ app.py
 Python 3.10 à 3.13.
 
 ```bash
+cd Hotel_Bi_Project
 pip install -r requirements.txt
 python src/build_database.py
 python src/train.py
